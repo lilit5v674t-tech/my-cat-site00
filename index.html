@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кое-что важное! 🌸</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(45deg, #ffb3d9, #b3d9ff, #ccb3ff, #ffb3d9);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            font-family: 'Comfortaa', cursive, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(255, 102, 178, 0.4), 0 0 20px rgba(255, 179, 217, 0.6);
+            position: relative;
+            z-index: 10;
+            max-width: 440px;
+            width: 90%;
+            border: 3px solid #ffb3d9;
+        }
+
+        img {
+            max-width: 250px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 4px dashed #ff66b2;
+            padding: 5px;
+            background: white;
+            animation: cuteWiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes cuteWiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        h1 {
+            color: #ff3399;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+            line-height: 1.4;
+        }
+
+        .buttons-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .time-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        button {
+            font-family: 'Comfortaa', cursive, sans-serif;
+            padding: 14px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 102, 178, 0.3);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+
+        .pink-btn {
+            background: linear-gradient(135deg, #ff66b2 0%, #ff3399 100%);
+            color: white;
+        }
+
+        .blue-btn {
+            background: linear-gradient(135deg, #3399ff 0%, #0066cc 100%);
+            color: white;
+        }
+
+        .pixel {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes fallAndChange {
+            0% {
+                top: -20px;
+                border-radius: 0%;
+                transform: rotate(0deg);
+            }
+            50% {
+                border-radius: 50%;
+                transform: scale(1.3) rotate(180deg);
+            }
+            100% {
+                top: 105vh;
+                transform: rotate(360deg);
+                border-radius: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-box">
+        <!-- Шаг 1 -->
+        <div id="step-1">
+            <img id="cat-img" src="start-cat.jpg" alt="Милый котик">
+            <h1 id="main-text">Пойдешь со мной гулять? 🌸</h1>
+            <div class="buttons-row">
+                <button class="pink-btn" onclick="goToStep2()">Да! 👉ﾟヮﾟ)👉</button>
+                <button class="blue-btn" onclick="goToStep2()">Нет (┬┬﹏┬┬)</button>
+            </div>
+        </div>
+
+        <!-- Шаг 2 -->
+        <div id="step-2" style="display: none;">
+            <img id="time-img" src="time-gif.gif" alt="Выбор времени">
+            <h1 id="time-text">Выбирай время: 🌷</h1>
+            <div class="time-buttons" id="time-box">
+                <button class="pink-btn" onclick="selectGoodTime('16:00')">🌸 16:00 🌸</button>
+                <button class="pink-btn" onclick="selectGoodTime('17:00')">🌷 17:00 🌷</button>
+                <button class="blue-btn" onclick="selectLateTime()">🌙 20:00 🌙</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        setInterval(createPixel, 80);
+
+        function createPixel() {
+            const pixel = document.createElement('div');
+            pixel.classList.add('pixel');
+            pixel.style.left = Math.random() * 100 + 'vw';
+            
+            const colors = ['#ff66b2', '#ff99cc', '#b3d9ff', '#cc99ff', '#ffb3d9', '#ffff99'];
+            pixel.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const size = Math.random() * 8 + 8;
+            pixel.style.width = size + 'px';
+            pixel.style.height = size + 'px';
+            
+            const duration = Math.random() * 3 + 2.5;
+            pixel.style.animation = `fallAndChange ${duration}s linear forwards`;
+            
+            document.body.appendChild(pixel);
+            setTimeout(() => pixel.remove(), duration * 1000);
+        }
+
+        function goToStep2() {
+            document.getElementById('step-1').style.display = 'none';
+            document.getElementById('step-2').style.display = 'block';
+        }
+
+        function selectGoodTime(time) {
+            document.getElementById('time-text').innerHTML = `Ура! Договорились на ${time}! 🌸 Чур не опаздывать! 🌷`;
+            document.getElementById('time-box').style.display = 'none';
+            
+            let burst = setInterval(createPixel, 10);
+            setTimeout(() => clearInterval(burst), 3000);
+        }
+
+        function selectLateTime() {
+            document.getElementById('time-img').src = 'late-gif.gif';
+            document.getElementById('time-text').innerHTML = 'Ой, в это время уже темно и слишком поздно! 🌺 Выбери другое!';
+            document.querySelector('.blue-btn').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
